@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Upstream CrossPoint Sync updated to 0.2.1
+
 ## 1.1.0
 
 - Upstream CrossPoint Sync updated from 0.1.0 to 0.2.0.
