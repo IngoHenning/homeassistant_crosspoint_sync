@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Rebuilt on current `node:24-alpine`: Node 24.22.3 (16 CVEs, incl. a TLS
+  client-side certificate-policy bug) and nginx 1.30.7 (NGINX2Root, unauthenticated
+  RCE — HTTP/2 is not enabled in this app, so it was not reachable).
+- No functional changes.
+
 ## 1.1.1
 
 - Upstream CrossPoint Sync updated to 0.2.1
