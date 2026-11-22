@@ -7,6 +7,8 @@ on:
       - "crosspoint_sync/**"
       - ".github/workflows/build.yaml"
   workflow_dispatch:
+    schedule:
+      - cron: "0 4 * * 1"
 
 env:
   ARCHITECTURES: '["amd64", "aarch64"]'
