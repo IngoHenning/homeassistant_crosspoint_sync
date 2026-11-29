@@ -7,8 +7,8 @@ on:
       - "crosspoint_sync/**"
       - ".github/workflows/build.yaml"
   workflow_dispatch:
-    schedule:
-      - cron: "0 4 * * 1"
+  schedule:
+    - cron: "0 4 * * 1"
 
 env:
   ARCHITECTURES: '["amd64", "aarch64"]'
@@ -17,6 +17,10 @@ env:
 
 permissions:
   contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   init:
@@ -84,6 +88,13 @@ jobs:
             io.hass.description=KOSync-compatible sync server for CrossPoint, CrossInk and KOReader
             io.hass.url=https://github.com/IngoHenning/homeassistant_crosspoint_sync
             org.opencontainers.image.licenses=MIT
+      - name: Assert upstream version in image
+        run: |
+          want=$(grep -m1 'ARG CROSSPOINT_VERSION=' "$APP_DIR/Dockerfile" | cut -d= -f2 | tr -d '"')
+          got=$(docker run --rm --entrypoint sh "${{ matrix.image }}:${{ needs.init.outputs.version }}" \
+                  -c 'sed -n "s/.*\"version\": \"\([^\"]*\)\".*/\1/p" /app/package.json | head -1')
+          echo "expected=$want actual=$got"
+          [ "$want" = "$got" ] || { echo "FATAL: image reports $got, Dockerfile pins $want"; exit 1; }
 
   manifest:
     name: Publish multi-arch manifest
