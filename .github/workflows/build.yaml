@@ -31,7 +31,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       registry_prefix: ${{ steps.prefix.outputs.registry_prefix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Compute lowercase registry prefix
         id: prefix
@@ -68,7 +68,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.init.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build image
         uses: home-assistant/builder/actions/build-image@2026.09.0
