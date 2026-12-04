@@ -1,5 +1,5 @@
-# Upstream CrossPoint Sync 0.3.0
-ARG CROSSPOINT_VERSION=0.3.0
+# Upstream CrossPoint Sync 0.4.0
+ARG CROSSPOINT_VERSION=0.4.0
 FROM ghcr.io/crosspoint-reader/crosspoint-sync:${CROSSPOINT_VERSION}
 
 ARG BUILD_ARCH
