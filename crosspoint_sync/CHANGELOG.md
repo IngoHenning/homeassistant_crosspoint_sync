@@ -1,6 +1,10 @@
 # Changelog
 
+## 1.5.1
+- Upstream CrossPoint Sync updated to [0.5.1](https://github.com/crosspoint-reader/crosspoint-sync/releases/tag/v0.5.1) 
+
 ## 1.5.0
+
 - Upstream CrossPoint Sync updated to [0.5.0](https://github.com/crosspoint-reader/crosspoint-sync/releases/tag/v0.5.0) 
 - **Database migrations run on first start.** Take a backup before updating.
 
